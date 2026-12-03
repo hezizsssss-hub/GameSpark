@@ -1,0 +1,218 @@
+﻿* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: #ffffff;
+    color: #171717;
+    font-family: system-ui, Arial, sans-serif;
+}
+
+main a{
+    border: 0;
+    border-radius: 1px;
+    background-color: #b45f06;
+    color: #ffffff;
+    cursor: pointer;
+    text-decoration: none;
+    padding: 10px;
+}
+main a:hover{
+    background-color: #c06708;
+}
+
+/* ---- menu ---- */
+header nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    padding: 12px 24px;
+    background-color: #000000;
+}
+
+header nav .logo {
+    color: #ffffff;
+    font-weight: bold;
+    margin-right: auto;
+}
+
+header nav a { color: #ffffff; text-decoration: none; }
+header nav a:hover { color: chocolate; }
+header nav svg { width: 24px; height: 24px; }
+
+/* ---- content ---- */
+main {
+    flex: 1;
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 24px 16px;
+}
+
+/* ---- form ---- */
+input, button { font: inherit; padding: 8px 12px; }
+
+input {
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+}
+
+button {
+    border: 0;
+    border-radius: 10px;
+    background-color: #b45f06;
+    color: #ffffff;
+    cursor: pointer;
+}
+
+button:hover { background-color: chocolate; }
+
+
+main form[method="POST"] {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 100%;
+}
+
+form[method="POST"] input { width: 100%; }
+
+form[method="GET"] {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #000000;
+    padding: 10px;
+}
+form input[method="GET"] {
+    width: 100%;
+    border-radius: 100px;
+}
+
+/* ---- login ---- */
+.login {
+    flex: 1;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+}
+
+.login form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 40px;
+    background-color: rgb(200, 196, 196);
+    border-radius: 8px;
+    width: 100%;
+    max-width: 360px;
+}
+
+.login button { width: 100%; }
+
+img {
+    width: 200px;
+    max-width: 100%;
+    height: auto;
+}
+
+.hidden { display: none; }
+
+main nav[role="navigation"] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: center;
+    align-items: center;
+    margin-top: 16px;
+}
+
+main nav[role="navigation"] a,
+main nav[role="navigation"] span {
+    padding: 6px 10px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    color: #171717;
+    text-decoration: none;
+}
+
+nav a:hover {
+    border-color: chocolate;
+    color: chocolate;
+}
+
+nav svg { width: 14px; height: 14px; }
+
+footer {
+    flex-shrink: 0;
+    padding: 16px;
+    text-align: center;
+    color: #6b7280;
+    border-top: 1px solid #dddddd;
+}
+
+.games {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.game-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    background: #ffffff;
+}
+
+.game-card img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.game-card h2 { font-size: 1.1rem; margin: 0; }
+.game-card .game-price { margin: 0 0 auto; color: #6b7280; }
+.game-card form[method="POST"] { margin: 0; max-width: none; flex-direction: column; }
+.game-card form[method="POST"] button { width: 100%; }
+
+/* Ð°Ð´Ð°Ð¿Ñ‚Ð¸Ð² (Ð¼Ð¾Ð¶Ð½Ð¾ ÑƒÐ±Ñ€Ð°Ñ‚ÑŒ, ÐµÑÐ»Ð¸ ÑÑ‚Ñ€Ð¾Ð³Ð¾ Ð½ÑƒÐ¶Ð½Ð¾ Ð²ÑÐµÐ³Ð´Ð° 3) */
+@media (max-width: 900px) { .games { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .games { grid-template-columns: 1fr; } }
+
+/* ---- admin table ---- */
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 16px;
+    background: #ffffff;
+}
+
+.admin-table th,
+.admin-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #e5e7eb;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.admin-table thead th { background: #f3f4f6; font-weight: 600; }
+.admin-table tbody tr:hover { background: #f9fafb; }
+
+.admin-table .actions { white-space: nowrap; }
+
+.admin-table .actions form {
+    display: inline;        /* форма Delete внутри ячейки */
+    margin: 0;
+    max-width: none;        /* перебить main form[method="POST"] */
+}
+
+.admin-table .actions form button { margin: 0; }
